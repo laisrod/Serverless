@@ -3,8 +3,17 @@ import { fetchAuthSession } from 'aws-amplify/auth';
 import { ApiEnvelope } from '../types/expense';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const LOCAL_AUTH_BYPASS = import.meta.env.VITE_LOCAL_AUTH_BYPASS === 'true';
 
 const buildHeaders = async (): Promise<HeadersInit> => {
+  if (LOCAL_AUTH_BYPASS) {
+    const localUserId = localStorage.getItem('local-auth-username') ?? 'local-user';
+    return {
+      'Content-Type': 'application/json',
+      'x-user-id': localUserId
+    };
+  }
+
   const session = await fetchAuthSession();
   const token = session.tokens?.accessToken?.toString();
 

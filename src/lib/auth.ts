@@ -4,6 +4,9 @@ import { CognitoJwtVerifier } from 'aws-jwt-verify';
 import { UnauthorizedError } from './errors';
 
 let verifier: ReturnType<typeof CognitoJwtVerifier.create> | null = null;
+const LOCAL_DEFAULT_USER_ID = 'local-user';
+
+const isLocalAuthBypassEnabled = (): boolean => process.env.LOCAL_DEV_AUTH_BYPASS === 'true';
 
 const getVerifier = (): ReturnType<typeof CognitoJwtVerifier.create> => {
   if (verifier) {
@@ -37,6 +40,11 @@ export const extractBearerToken = (event: APIGatewayProxyEvent): string => {
 };
 
 export const authenticateRequest = async (event: APIGatewayProxyEvent): Promise<string> => {
+  if (isLocalAuthBypassEnabled()) {
+    const headerUserId = event.headers['x-user-id'] ?? event.headers['X-User-Id'];
+    return headerUserId?.trim() || LOCAL_DEFAULT_USER_ID;
+  }
+
   const token = extractBearerToken(event);
   const jwtVerifier = getVerifier();
 

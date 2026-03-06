@@ -22,12 +22,22 @@ interface UseAuthResult {
   logout: () => Promise<void>;
 }
 
+const isLocalAuthBypassEnabled = import.meta.env.VITE_LOCAL_AUTH_BYPASS === 'true';
+const LOCAL_USERNAME_KEY = 'local-auth-username';
+
 export const useAuth = (): UseAuthResult => {
   const [isLoading, setIsLoading] = useState(true);
   const { isAuthenticated, username, setAuthenticated } = useAuthStore();
 
   useEffect(() => {
     const load = async (): Promise<void> => {
+      if (isLocalAuthBypassEnabled) {
+        const localUsername = localStorage.getItem(LOCAL_USERNAME_KEY);
+        setAuthenticated(Boolean(localUsername), localUsername ?? undefined);
+        setIsLoading(false);
+        return;
+      }
+
       try {
         const user = await getCurrentUser();
         const session = await fetchAuthSession();
@@ -44,6 +54,12 @@ export const useAuth = (): UseAuthResult => {
   }, [setAuthenticated]);
 
   const login = async (input: SignInInput): Promise<void> => {
+    if (isLocalAuthBypassEnabled) {
+      localStorage.setItem(LOCAL_USERNAME_KEY, input.email);
+      setAuthenticated(true, input.email);
+      return;
+    }
+
     const response = await signIn({ username: input.email, password: input.password });
     if (response.isSignedIn) {
       setAuthenticated(true, input.email);
@@ -51,6 +67,11 @@ export const useAuth = (): UseAuthResult => {
   };
 
   const register = async (input: SignUpInput): Promise<void> => {
+    if (isLocalAuthBypassEnabled) {
+      localStorage.setItem(LOCAL_USERNAME_KEY, input.email);
+      return;
+    }
+
     await signUp({
       username: input.email,
       password: input.password,
@@ -63,6 +84,12 @@ export const useAuth = (): UseAuthResult => {
   };
 
   const logout = async (): Promise<void> => {
+    if (isLocalAuthBypassEnabled) {
+      localStorage.removeItem(LOCAL_USERNAME_KEY);
+      setAuthenticated(false);
+      return;
+    }
+
     await signOut();
     setAuthenticated(false);
   };

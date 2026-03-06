@@ -16,6 +16,7 @@ provider:
     RECEIPTS_BUCKET_NAME: ${self:service}-${sls:stage}-receipts
     COGNITO_USER_POOL_ID: ${env:COGNITO_USER_POOL_ID, 'local-user-pool'}
     COGNITO_CLIENT_ID: ${env:COGNITO_CLIENT_ID, 'local-client-id'}
+    LOCAL_DEV_AUTH_BYPASS: ${env:LOCAL_DEV_AUTH_BYPASS, 'false'}
   iam:
     role:
       statements:
