@@ -3,6 +3,7 @@ frameworkVersion: '3'
 
 plugins:
   - serverless-esbuild
+  - serverless-offline
 
 provider:
   name: aws
@@ -13,8 +14,8 @@ provider:
   environment:
     EXPENSES_TABLE_NAME: ${self:service}-${sls:stage}-expenses
     RECEIPTS_BUCKET_NAME: ${self:service}-${sls:stage}-receipts
-    COGNITO_USER_POOL_ID: !Ref CognitoUserPool
-    COGNITO_CLIENT_ID: !Ref CognitoUserPoolClient
+    COGNITO_USER_POOL_ID: ${env:COGNITO_USER_POOL_ID, 'local-user-pool'}
+    COGNITO_CLIENT_ID: ${env:COGNITO_CLIENT_ID, 'local-client-id'}
   iam:
     role:
       statements:

@@ -48,6 +48,7 @@
     "prettier": "^3.5.3",
     "serverless": "^3.39.0",
     "serverless-esbuild": "^1.55.1",
+    "serverless-offline": "^13.8.1",
     "ts-jest": "^29.2.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.2"

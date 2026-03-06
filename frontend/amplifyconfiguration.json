@@ -1,0 +1,25 @@
+{
+  "Auth": {
+    "Cognito": {
+      "userPoolId": "us-east-1_EXAMPLE",
+      "userPoolClientId": "EXAMPLECLIENTID",
+      "loginWith": {
+        "email": true
+      }
+    }
+  },
+  "API": {
+    "REST": {
+      "expensesApi": {
+        "endpoint": "https://your-api-id.execute-api.us-east-1.amazonaws.com/dev",
+        "region": "us-east-1"
+      }
+    }
+  },
+  "Storage": {
+    "S3": {
+      "bucket": "expenses-serverless-api-dev-receipts",
+      "region": "us-east-1"
+    }
+  }
+}
