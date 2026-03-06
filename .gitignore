@@ -1,0 +1,8 @@
+node_modules
+.serverless
+dist
+coverage
+.env
+.env.*
+.DS_Store
+npm-debug.log*

@@ -1,0 +1,15 @@
+---
+alwaysApply: true
+description: Guia de estrutura e padrões do projeto de despesas serverless
+---
+# Estrutura do projeto
+
+A API usa Serverless Framework em [serverless.yml](mdc:serverless.yml), handlers em
+[src/handlers](mdc:src/handlers), utilitários em [src/lib](mdc:src/lib) e modelos em
+[src/models](mdc:src/models).
+
+## Regras importantes
+
+- Todos os endpoints protegidos por Cognito devem extrair `userId` do JWT.
+- Toda entrada deve ser validada com Zod antes de tocar o DynamoDB.
+- Não fazer acesso direto ao SDK nos handlers quando houver abstração disponível.
